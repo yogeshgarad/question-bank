@@ -175,7 +175,7 @@ const roles: Record<'admin' | 'user', string[]> = {
 };
 
 function updateUser(id: number, changes: Partial<User>) { /* PATCH */ }
-updateUser(1, { name: 'Pradip' });  // ✔ only some fields`,
+updateUser(1, { name: 'Yogesh' });  // ✔ only some fields`,
         },
         // 7 ------------------------------------------------------------
         {
@@ -416,8 +416,8 @@ class Manager extends Employee {
   }
 }
 
-new Manager('Pradip', 90000, 8).getDetails();
-// 'Pradip earns 90000, leads 8'`,
+new Manager('Yogesh', 90000, 8).getDetails();
+// 'Yogesh earns 90000, leads 8'`,
         },
         {
           title: "Polymorphism",

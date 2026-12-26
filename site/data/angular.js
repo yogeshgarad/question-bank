@@ -1,6 +1,6 @@
 // Angular tab.
 // Each group: { title, description, items: [{ title, summary, definition, example? }] }
-// Source: Angular_Complete_Notes_26_Topics_With_Short_Examples.pdf (Interview Preparations/pradip sir)
+// Source: Angular_Complete_Notes_26_Topics_With_Short_Examples.pdf
 (window.QB_SECTIONS = window.QB_SECTIONS || []).push({
   id: "angular",
   label: "Angular",
@@ -48,7 +48,7 @@ export class AppComponent {}`,
   styles: ['p { color: teal; }'],
 })
 export class UserComponent {
-  name = 'Pradip';
+  name = 'Yogesh';
 }
 
 <!-- use it in a parent template -->
@@ -66,7 +66,7 @@ export class UserComponent {
             "<b>Two-way binding</b> <code>[(ngModel)]=\"data\"</code>: both ways, kept in sync automatically (event + property binding); needs <code>FormsModule</code>.",
           ],
           example: `// component.ts
-name = 'Pradip';
+name = 'Yogesh';
 isDisabled = true;
 save() { console.log('saved', this.name); }
 
@@ -506,9 +506,9 @@ userInput = '<img src=x onerror="alert(1)">';
   });
 
   it('should show the name', () => {
-    component.name = 'Pradip';
+    component.name = 'Yogesh';
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Pradip');
+    expect(fixture.nativeElement.textContent).toContain('Yogesh');
   });
 });`,
         },

@@ -28,8 +28,8 @@
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (name, email) VALUES ('Pradip', 'pradip@example.com');
-SELECT id, name FROM users WHERE email = 'pradip@example.com';`,
+INSERT INTO users (name, email) VALUES ('Yogesh', 'yogesh@example.com');
+SELECT id, name FROM users WHERE email = 'yogesh@example.com';`,
         },
         {
           title: "Primary, Foreign, Unique and Composite keys",
@@ -72,10 +72,10 @@ CREATE TABLE enrollments (
             to: "Normalized (3NF)",
             input: `orders
 | id | customer | city | products         |
-| 1  | Pradip   | Pune | Pen, Book        |  ← 2 values in a cell
-| 2  | Pradip   | Pune | Bag              |  ← customer repeated`,
+| 1  | Yogesh   | Pune | Pen, Book        |  ← 2 values in a cell
+| 2  | Yogesh   | Pune | Bag              |  ← customer repeated`,
             output: `customers  | id | name   | city |
-           | 1  | Pradip | Pune |
+           | 1  | Yogesh | Pune |
 
 orders     | id | customer_id |
            | 1  | 1           |
@@ -176,8 +176,8 @@ HAVING COUNT(*) > 1;`,
   <p class="dg-cap">Left circle = users, right circle = orders. Blue = rows returned.</p>
   <table class="dg-table" style="margin-top:8px">
     <tr><th>users</th><th>orders</th><th>INNER JOIN result</th><th>LEFT JOIN result</th></tr>
-    <tr><td>1 Pradip</td><td>101 → user 1</td><td>Pradip · 101</td><td>Pradip · 101</td></tr>
-    <tr><td>2 Anita</td><td>102 → user 1</td><td>Pradip · 102</td><td>Pradip · 102</td></tr>
+    <tr><td>1 Yogesh</td><td>101 → user 1</td><td>Yogesh · 101</td><td>Yogesh · 101</td></tr>
+    <tr><td>2 Anita</td><td>102 → user 1</td><td>Yogesh · 102</td><td>Yogesh · 102</td></tr>
     <tr><td>3 Rahul</td><td>103 → user 2</td><td>Anita · 103</td><td>Anita · 103</td></tr>
     <tr><td></td><td></td><td></td><td>Rahul · <b>NULL</b> (no orders)</td></tr>
   </table>

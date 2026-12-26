@@ -204,7 +204,7 @@ localStorage.removeItem('theme');
 sessionStorage.setItem('step', '2');
 
 // Objects must be stringified
-localStorage.setItem('user', JSON.stringify({ id: 1, name: 'Pradip' }));
+localStorage.setItem('user', JSON.stringify({ id: 1, name: 'Yogesh' }));
 const user = JSON.parse(localStorage.getItem('user') ?? 'null');
 
 document.cookie = 'lang=en; max-age=86400; path=/; Secure; SameSite=Lax';`,
