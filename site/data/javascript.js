@@ -269,5 +269,578 @@ const range = {
         },
       ],
     },
+    {
+      title: "JavaScript Fundamentals",
+      description: "How JavaScript runs, its types, operators and built-in methods.",
+      items: [
+        {
+          title: "What is JavaScript?",
+          summary: "The programming language of the web.",
+          definition:
+            "A high-level, dynamically typed language that adds logic and interaction to web pages.",
+          points: [
+            "<b>HTML</b> is the structure, <b>CSS</b> is the style, <b>JavaScript</b> is the behavior.",
+            "<b>Dynamically typed:</b> a variable can hold any type, and types are checked while the code runs.",
+            "<b>Single-threaded:</b> it runs one piece of code at a time.",
+            "Runs in browsers, and on servers with Node.js.",
+          ],
+          example: `let value = 10;
+console.log(typeof value); // number
+
+value = 'ten';             // allowed: the type can change
+console.log(typeof value); // string`,
+        },
+        {
+          title: "How JavaScript Code Runs",
+          summary: "Execution context and call stack.",
+          definition:
+            "Code runs inside an <b>execution context</b>, which holds its variables, functions and <code>this</code>. There is one global context, and each function call creates a new one.",
+          points: [
+            "<b>1. Creation phase:</b> memory is set up. <code>var</code> gets <code>undefined</code>, function declarations are fully ready, <code>let</code> and <code>const</code> cannot be used yet.",
+            "<b>2. Execution phase:</b> the code runs line by line and values are assigned.",
+            "<b>Call stack:</b> each call goes on top and is removed when it finishes (last in, first out).",
+            "Endless recursion fills the stack: <code>Maximum call stack size exceeded</code>.",
+          ],
+          example: `console.log(a); // undefined
+var a = 10;
+
+function first() {
+  second();
+  console.log('first done'); // first done
+}
+function second() {
+  console.log('second done'); // second done
+}
+
+first();
+// Stack: global -> first -> second
+// Prints 'second done', then 'first done'`,
+        },
+        {
+          title: "JavaScript Engine (V8)",
+          summary: "Parser, interpreter and compiler.",
+          definition:
+            "The engine is the program that runs JavaScript. It uses both an interpreter and a compiler, which is called <b>JIT (Just-In-Time) compilation</b>.",
+          points: [
+            "<b>Interpreter:</b> starts running quickly.",
+            "<b>Compiler:</b> turns code that runs often into fast machine code.",
+            "If the types change later, V8 drops the optimized code and goes back to bytecode (<b>deoptimization</b>).",
+            "<b>Engines:</b> V8 (Chrome, Edge, Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari).",
+          ],
+          diagram: `
+<div class="dg">
+  <div class="dg-steps">
+    <div class="dg-step"><b>Source code</b><small>your .js file</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>Parser</b><small>builds a syntax tree (AST)</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>Ignition</b><small>interpreter: makes and runs bytecode</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>TurboFan</b><small>compiler: optimizes code that runs often</small></div>
+  </div>
+  <p class="dg-cap">Simplified V8 flow.</p>
+</div>`,
+          example: `function add(a, b) { return a + b; }
+
+for (let i = 0; i < 100000; i++) add(i, 1); // runs often: can be optimized
+console.log(add('a', 'b')); // ab
+// New types (strings) can cause deoptimization`,
+        },
+        {
+          title: "Data Types",
+          summary: "7 primitives and objects.",
+          definition:
+            "JavaScript has 8 types: 7 <b>primitive</b> types and <b>object</b>. Arrays, functions and dates are objects.",
+          points: [
+            "<b>Primitives:</b> string, number, boolean, undefined, null, bigint, symbol. They are copied by value and cannot be changed.",
+            "<b>Objects</b> are shared by reference: two variables can point to the same object.",
+            "<b>undefined:</b> no value given yet. <b>null:</b> empty on purpose.",
+            "<code>typeof null</code> is <code>'object'</code>, an old JavaScript bug. Use <code>Array.isArray()</code> to check for arrays.",
+          ],
+          example: `console.log(typeof 'Yogesh');  // string
+console.log(typeof 123n);      // bigint
+console.log(typeof undefined); // undefined
+console.log(typeof null);      // object
+console.log(typeof []);        // object
+
+let a = 5;
+let b = a;       // copy of the value
+b = 9;
+console.log(a);  // 5
+
+const x = { city: 'Pune' };
+const y = x;     // same object
+y.city = 'Mumbai';
+console.log(x.city); // Mumbai`,
+        },
+        {
+          title: "Operators, Comma and ??",
+          summary: "Including nullish coalescing.",
+          definition:
+            "Operators work on values: arithmetic, comparison, logical, assignment and ternary. Interviewers often ask about the comma operator and <code>??</code>.",
+          points: [
+            "<b>??</b> uses the right side only when the left is <code>null</code> or <code>undefined</code>.",
+            "<b>||</b> uses the right side for any falsy value, including <code>0</code>, <code>''</code> and <code>false</code>.",
+            "<b>&amp;&amp;</b> returns the first falsy value, or the last value.",
+            "<b>Comma</b> runs each expression and returns the last one. Rarely used.",
+          ],
+          example: `const count = 0;
+console.log(count || 10); // 10
+console.log(count ?? 10); // 0
+console.log(null ?? 'Guest'); // Guest
+
+console.log((1 + 2, 3 + 4)); // 7
+
+const age = 20;
+console.log(age >= 18 ? 'Adult' : 'Minor'); // Adult`,
+        },
+        {
+          title: "Array Methods",
+          summary: "Add, remove, copy and search.",
+          definition:
+            "Built-in methods to work with arrays. The important point is which ones change the original array.",
+          points: [
+            "<b>Change the original:</b> <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>.",
+            "<b>Do not change it:</b> <code>slice</code>, <code>concat</code>, <code>join</code>, <code>includes</code>, <code>indexOf</code>, <code>map</code>, <code>filter</code>.",
+            "<b>slice(start, end)</b> copies a part. <b>splice(start, count)</b> removes or adds items in place.",
+            "<code>sort()</code> compares as text by default, so pass a compare function for numbers.",
+          ],
+          example: `const nums = [10, 20, 30, 40];
+
+console.log(nums.slice(1, 3)); // [20, 30]
+console.log(nums.length);      // 4
+
+console.log(nums.splice(1, 2)); // [20, 30]
+console.log(nums);              // [10, 40]
+
+nums.push(50);    // add at the end
+nums.unshift(5);  // add at the start
+console.log(nums);              // [5, 10, 40, 50]
+console.log(nums.includes(40)); // true
+
+console.log([10, 9, 1].sort());                // [1, 10, 9]
+console.log([10, 9, 1].sort((a, b) => a - b)); // [1, 9, 10]`,
+        },
+        {
+          title: "map, filter and reduce",
+          summary: "Transform, select and combine.",
+          definition:
+            "Three array methods that take a function and do not change the original array.",
+          points: [
+            "<b>map:</b> changes every item; returns a new array of the same length.",
+            "<b>filter:</b> keeps the items that pass a condition.",
+            "<b>reduce:</b> combines all items into one result: a total, an object and so on.",
+            "Give <code>reduce</code> a start value. Without one, an empty array throws an error.",
+          ],
+          example: `const cart = [
+  { name: 'Pen', price: 10 },
+  { name: 'Book', price: 200 },
+  { name: 'Bag', price: 900 },
+];
+
+console.log(cart.map((i) => i.name)); // ['Pen', 'Book', 'Bag']
+console.log(cart.filter((i) => i.price > 100).length); // 2
+console.log(cart.reduce((sum, i) => sum + i.price, 0)); // 1110`,
+        },
+        {
+          title: "find and findIndex",
+          summary: "First match, or its position.",
+          definition:
+            "Both stop at the first item that passes the condition. <code>find</code> returns the item, <code>findIndex</code> returns its index.",
+          points: [
+            "<b>No match:</b> <code>find</code> gives <code>undefined</code>, <code>findIndex</code> gives <code>-1</code>.",
+            "<code>filter</code> returns all matches; <code>find</code> returns only the first.",
+            "<code>indexOf</code> looks for a value; <code>findIndex</code> uses a condition, so it suits objects.",
+          ],
+          example: `const users = [
+  { id: 1, name: 'Raj' },
+  { id: 2, name: 'Amit' },
+];
+
+console.log(users.find((u) => u.id === 2).name); // Amit
+console.log(users.findIndex((u) => u.id === 2)); // 1
+console.log(users.find((u) => u.id === 9));      // undefined
+console.log(users.findIndex((u) => u.id === 9)); // -1`,
+        },
+        {
+          title: "String Methods",
+          summary: "Search, cut, replace and split.",
+          definition:
+            "Built-in methods to work with text. Strings cannot be changed, so each method returns a new value.",
+          points: [
+            "<b>Search:</b> <code>includes</code>, <code>indexOf</code>, <code>startsWith</code>, <code>endsWith</code>.",
+            "<b>Cut and change:</b> <code>slice</code>, <code>trim</code>, <code>toUpperCase</code>, <code>padStart</code>.",
+            "<code>replace</code> with text changes only the first match; <code>replaceAll</code> changes all.",
+            "<code>split</code> makes an array; the array method <code>join</code> makes a string again.",
+          ],
+          example: `const text = 'Hello JavaScript';
+
+console.log(text.length);           // 16
+console.log(text.includes('Java')); // true
+console.log(text.slice(0, 5));      // Hello
+console.log(text.toUpperCase());    // HELLO JAVASCRIPT
+console.log(text);                  // Hello JavaScript
+
+console.log('a-b-c'.replace('-', '+'));    // a+b-c
+console.log('a-b-c'.replaceAll('-', '+')); // a+b+c
+console.log('a-b-c'.split('-'));           // ['a', 'b', 'c']
+console.log('7'.padStart(2, '0'));         // 07`,
+        },
+      ],
+    },
+    {
+      title: "Functions, Scope and this",
+      description: "Common interview topics about how functions behave.",
+      items: [
+        {
+          title: "Functions",
+          summary: "Declaration vs expression.",
+          definition:
+            "A reusable block of code that takes parameters and returns a value. Without a <code>return</code>, the result is <code>undefined</code>.",
+          points: [
+            "<b>Declaration:</b> fully hoisted, so it can be called before its line.",
+            "<b>Expression:</b> stored in a variable, so it cannot be called before that line.",
+            "Other kinds: arrow, anonymous (no name) and IIFE.",
+            "Functions are values: store them, pass them or return them.",
+          ],
+          example: `console.log(add(2, 3)); // 5
+function add(a, b) {    // declaration
+  return a + b;
+}
+
+const multiply = function (a, b) { // expression
+  return a * b;
+};
+console.log(multiply(2, 3)); // 6
+
+function noReturn() {}
+console.log(noReturn()); // undefined`,
+        },
+        {
+          title: "Lexical Scope",
+          summary: "Scope depends on where code is written.",
+          definition:
+            "A function can use variables from the place where it was <b>written</b>, not from where it is called.",
+          points: [
+            "Inner functions can read outer variables; outer code cannot read inner ones.",
+            "<b>Scope chain:</b> JavaScript looks in the current scope, then the outer one, up to global.",
+            "Scopes: global, module, function and block (<code>{ }</code> with <code>let</code> or <code>const</code>).",
+            "Closures work because of lexical scope.",
+          ],
+          example: `const name = 'global';
+
+function show() {
+  console.log(name); // global
+}
+
+function run() {
+  const name = 'local';
+  show(); // still uses the scope where show() was written
+}
+run();`,
+        },
+        {
+          title: "Closure",
+          summary: "A function that remembers its outer variables.",
+          definition:
+            "A closure is a function together with the outer variables it uses. It keeps them even after the outer function has finished.",
+          points: [
+            "<b>Used for:</b> private data, debounce, memoize, currying and event handlers.",
+            "It remembers the <b>variable</b>, not a copy of its value.",
+            "<b>Watch out:</b> a closure that is kept alive also keeps its variables in memory.",
+          ],
+          example: `function createAccount(balance) {
+  return {
+    deposit(amount) { balance += amount; },
+    getBalance() { return balance; },
+  };
+}
+
+const account = createAccount(100);
+account.deposit(50);
+console.log(account.getBalance()); // 150
+console.log(account.balance);      // undefined`,
+        },
+        {
+          title: "this Keyword",
+          summary: "Decided by how a function is called.",
+          definition:
+            "<code>this</code> is the object a function is working with. In a normal function it depends on <b>how the function is called</b>.",
+          points: [
+            "<code>obj.method()</code>: <code>this</code> is <code>obj</code>, the object before the dot.",
+            "<code>fn()</code>: <code>undefined</code> in strict mode and modules, otherwise the global object.",
+            "<code>new Fn()</code>: the new object. <code>call</code>, <code>apply</code>, <code>bind</code>: the object you pass.",
+            "<b>Arrow function:</b> has no own <code>this</code>; it uses the one from the surrounding code.",
+            "In a normal DOM event listener, <code>this</code> is the element the listener is on.",
+          ],
+          example: `const user = {
+  name: 'Yogesh',
+  greet() { return this?.name; },
+};
+
+console.log(user.greet()); // Yogesh
+
+const greet = user.greet;  // the object is lost
+// greet();                // 'this' is not user anymore
+
+const fixed = user.greet.bind(user);
+console.log(fixed());      // Yogesh`,
+        },
+        {
+          title: "call, apply and bind",
+          summary: "Set this yourself.",
+          definition: "Three function methods that let you choose the value of <code>this</code>.",
+          points: [
+            "<b>call:</b> runs now, arguments one by one.",
+            "<b>apply:</b> runs now, arguments in an array.",
+            "<b>bind:</b> does not run; returns a new function to call later.",
+            "They cannot change <code>this</code> of an arrow function.",
+          ],
+          example: `function greet(city, country) {
+  return this.name + ', ' + city + ', ' + country;
+}
+const user = { name: 'Yogesh' };
+
+console.log(greet.call(user, 'Pune', 'India'));    // Yogesh, Pune, India
+console.log(greet.apply(user, ['Pune', 'India'])); // Yogesh, Pune, India
+
+const later = greet.bind(user, 'Pune');
+console.log(later('India'));                       // Yogesh, Pune, India`,
+        },
+        {
+          title: "Callback",
+          summary: "A function passed to another function.",
+          definition:
+            "A function given as an argument, to be called by the other function now or later.",
+          points: [
+            "<b>Synchronous:</b> <code>map</code>, <code>filter</code>, <code>forEach</code>.",
+            "<b>Asynchronous:</b> <code>setTimeout</code>, event listeners.",
+            "<b>Callback hell:</b> many nested callbacks are hard to read. Promises and async/await solve this.",
+          ],
+          example: `function placeOrder(item, onDone) {
+  console.log('Order: ' + item); // Order: Book
+  onDone('Thank you');
+}
+
+placeOrder('Book', (message) => {
+  console.log(message); // Thank you
+});`,
+        },
+        {
+          title: "Higher-Order Functions and IIFE",
+          summary: "Functions as values, and run-at-once functions.",
+          definition:
+            "A <b>higher-order function</b> takes a function, returns a function, or both. An <b>IIFE</b> (Immediately Invoked Function Expression) runs as soon as it is defined.",
+          points: [
+            "<b>HOF examples:</b> <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>debounce</code>.",
+            "<b>IIFE use:</b> keep variables out of the global scope. Common before ES modules.",
+            "An async IIFE lets you use <code>await</code> where top-level <code>await</code> is not available.",
+          ],
+          example: `// Higher-order function: returns a function
+const multiplyBy = (n) => (x) => x * n;
+const double = multiplyBy(2);
+console.log(double(5)); // 10
+
+// IIFE
+const total = (function () {
+  const price = 100; // not visible outside
+  return price + 18;
+})();
+console.log(total); // 118`,
+        },
+        {
+          title: "Infinite Currying",
+          summary: "sum(1)(2)(3)...()",
+          definition:
+            "Each call returns another function, so you can keep adding values. An empty call <code>()</code> ends it and returns the result.",
+          points: [
+            "The running total is kept in a <b>closure</b>.",
+            "Check <code>args.length</code>, not the value, so passing <code>0</code> or <code>undefined</code> does not end it by mistake.",
+            "For normal currying, see Coding → JavaScript → \"Currying: sum(1)(2)(3)\".",
+          ],
+          example: `function sum(a) {
+  return (...args) => (args.length === 0 ? a : sum(a + args[0]));
+}
+
+console.log(sum(1)(2)(3)());    // 6
+console.log(sum(5)(0)(10)(1)()); // 16`,
+        },
+        {
+          title: "Generator Functions",
+          summary: "Pause and resume with yield.",
+          definition:
+            "A <code>function*</code> that can pause at <code>yield</code> and continue later. Calling it returns a generator object; the code starts on the first <code>next()</code>.",
+          points: [
+            "<code>next()</code> returns <code>{ value, done }</code>.",
+            "Works with <code>for...of</code> and spread.",
+            "<b>Used for:</b> ids, long lists made one value at a time, and custom iterators.",
+          ],
+          example: `function* idGenerator() {
+  let id = 1;
+  while (true) yield id++; // pauses here each time
+}
+
+const ids = idGenerator();
+console.log(ids.next().value); // 1
+console.log(ids.next().value); // 2
+
+function* steps() { yield 'a'; yield 'b'; }
+console.log([...steps()]); // ['a', 'b']`,
+        },
+      ],
+    },
+    {
+      title: "Objects and Prototypes",
+      description: "Object methods, prototypes and weak collections.",
+      items: [
+        {
+          title: "Objects in Detail",
+          summary: "Create, change, copy and lock.",
+          definition: "A collection of key-value pairs. Keys are strings or symbols; values can be anything.",
+          points: [
+            "<b>Read:</b> <code>user.name</code>, or <code>user[key]</code> when the key is in a variable.",
+            "<b>List:</b> <code>Object.keys</code>, <code>Object.values</code>, <code>Object.entries</code>.",
+            "<b>Object.freeze:</b> no adding, deleting or changing. <b>Object.seal:</b> no adding or deleting, but values can change.",
+            "Freeze and <code>Object.assign</code> are <b>shallow</b>: nested objects are still shared and can change.",
+          ],
+          example: `const user = { name: 'Yogesh', city: 'Pune' };
+user.role = 'Lead';  // add
+delete user.city;    // delete
+
+console.log(Object.keys(user));    // ['name', 'role']
+console.log(Object.entries(user)); // [['name', 'Yogesh'], ['role', 'Lead']]
+console.log('city' in user);       // false
+
+const config = Object.freeze({ theme: 'dark', api: { retries: 1 } });
+config.api.retries = 5;            // nested object is not frozen
+console.log(config.api.retries);   // 5
+console.log(Object.isFrozen(config)); // true`,
+        },
+        {
+          title: "Prototype and Prototype Chain",
+          summary: "How objects share methods.",
+          definition:
+            "Most objects have a hidden link to another object, the <b>prototype</b>. If a property is not found on the object, JavaScript looks in the prototype, then its prototype, until <code>null</code>.",
+          points: [
+            "Methods on the prototype are shared, not copied into every object.",
+            "<code>class</code> and <code>extends</code> use prototypes underneath.",
+            "<code>Fn.prototype</code> becomes the prototype of objects made with <code>new Fn()</code>.",
+            "Use <code>Object.getPrototypeOf(obj)</code> instead of the old <code>__proto__</code>.",
+          ],
+          example: `const animal = {
+  eat() { return this.name + ' is eating'; },
+};
+const dog = Object.create(animal); // prototype is animal
+dog.name = 'Tommy';
+
+console.log(dog.eat()); // Tommy is eating
+console.log(Object.hasOwn(dog, 'eat'));  // false
+console.log(Object.getPrototypeOf(dog) === animal); // true
+
+class User { greet() {} }
+console.log(new User().greet === User.prototype.greet); // true`,
+        },
+        {
+          title: "WeakMap and WeakSet",
+          summary: "Do not keep objects in memory.",
+          definition:
+            "Like <code>Map</code> and <code>Set</code>, but they hold their keys <b>weakly</b>: if nothing else uses the object, it can be removed from memory.",
+          points: [
+            "<b>WeakMap</b> keys and <b>WeakSet</b> values must be objects (newer engines also allow some symbols), not strings or numbers.",
+            "No loop and no <code>size</code>, because items can disappear at any time.",
+            "<b>WeakMap use:</b> cache or private data for an object or DOM element.",
+            "<b>WeakSet use:</b> mark objects as already seen.",
+          ],
+          example: `const cache = new WeakMap();
+let user = { name: 'Yogesh' };
+
+cache.set(user, 'extra data');
+console.log(cache.get(user)); // extra data
+console.log(cache.size);      // undefined
+
+const seen = new WeakSet();
+seen.add(user);
+console.log(seen.has(user));  // true
+
+user = null; // the object can now be cleaned from memory`,
+        },
+      ],
+    },
+    {
+      title: "Async and Browser Events",
+      description: "The event loop, and how events travel through the page.",
+      items: [
+        {
+          title: "Event Loop",
+          summary: "How one thread handles async work.",
+          definition:
+            "JavaScript runs one thing at a time. Timers and network calls are handled outside the main thread, and the <b>event loop</b> runs their callbacks when the call stack is empty.",
+          points: [
+            "<b>Order:</b> normal code, then all microtasks, then one task, then microtasks again.",
+            "<b>Microtasks:</b> promise callbacks, code after <code>await</code>, <code>queueMicrotask</code>.",
+            "<b>Tasks (macrotasks):</b> <code>setTimeout</code>, <code>setInterval</code>, clicks.",
+            "<code>setTimeout(fn, 0)</code> means \"as soon as possible\", not \"now\".",
+            "Long synchronous code blocks everything, including clicks.",
+          ],
+          diagram: `
+<div class="dg">
+  <div class="dg-steps">
+    <div class="dg-step"><b>1. Call stack</b><small>normal code runs until empty</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>2. Microtasks</b><small>all promise callbacks</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>3. One task</b><small>setTimeout, click</small></div>
+    <div class="dg-arrow">↺</div>
+  </div>
+  <p class="dg-cap">After each task, the loop goes back to microtasks.</p>
+</div>`,
+          example: `console.log('Start');                                   // Start
+setTimeout(() => console.log('Timeout'), 0);            // Timeout
+Promise.resolve().then(() => console.log('Promise'));   // Promise
+console.log('End');                                     // End
+
+// Printed order: Start, End, Promise, Timeout`,
+        },
+        {
+          title: "Event Bubbling and Capturing",
+          summary: "Plus stopPropagation and preventDefault.",
+          definition:
+            "<b>Event propagation</b> is how an event travels through the page: down to the clicked element, then back up through its parents.",
+          points: [
+            "<b>1. Capturing:</b> from the top of the page down to the target.",
+            "<b>2. Target:</b> the element that was clicked.",
+            "<b>3. Bubbling:</b> back up through the parents. Listeners use this by default.",
+            "<code>stopPropagation()</code> stops the event travelling further.",
+            "<code>preventDefault()</code> stops the browser's own action, such as opening a link or submitting a form. The event still travels.",
+            "<b>Event delegation:</b> one listener on the parent handles all children, using <code>event.target</code>.",
+          ],
+          diagram: `
+<div class="dg">
+  <div class="dg-steps">
+    <div class="dg-step"><b>Parent</b><small>capturing starts</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step gate"><b>Button</b><small>target</small></div>
+    <div class="dg-arrow">→</div>
+    <div class="dg-step"><b>Parent</b><small>bubbling</small></div>
+  </div>
+  <p class="dg-cap">Capturing goes down, bubbling comes back up.</p>
+</div>`,
+          example: `parent.addEventListener('click', () => console.log('parent capture'), true);
+parent.addEventListener('click', () => console.log('parent bubble'));
+button.addEventListener('click', () => console.log('button'));
+// Click the button: parent capture, button, parent bubble
+
+link.addEventListener('click', (event) => {
+  event.preventDefault(); // do not open the link
+});
+
+// Event delegation
+list.addEventListener('click', (event) => {
+  const item = event.target.closest('li');
+  if (item) console.log(item.textContent);
+});`,
+        },
+      ],
+    },
   ],
 });
