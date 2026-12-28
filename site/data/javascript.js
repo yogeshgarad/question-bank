@@ -277,7 +277,7 @@ const range = {
           title: "What is JavaScript?",
           summary: "The programming language of the web.",
           definition:
-            "A high-level, dynamically typed language that adds logic and interaction to web pages.",
+            "JavaScript is a high-level, dynamically typed programming language used to make web applications interactive and dynamic.",
           points: [
             "<b>HTML</b> is the structure, <b>CSS</b> is the style, <b>JavaScript</b> is the behavior.",
             "<b>Dynamically typed:</b> a variable can hold any type, and types are checked while the code runs.",
@@ -294,8 +294,9 @@ console.log(typeof value); // string`,
           title: "How JavaScript Code Runs",
           summary: "Execution context and call stack.",
           definition:
-            "Code runs inside an <b>execution context</b>, which holds its variables, functions and <code>this</code>. There is one global context, and each function call creates a new one.",
+            "JavaScript executes code using an <b>Execution Context</b>. Whenever JavaScript runs, it creates an environment to manage variables and functions.",
           points: [
+            "There is one global context, and each function call creates a new one.",
             "<b>1. Creation phase:</b> memory is set up. <code>var</code> gets <code>undefined</code>, function declarations are fully ready, <code>let</code> and <code>const</code> cannot be used yet.",
             "<b>2. Execution phase:</b> the code runs line by line and values are assigned.",
             "<b>Call stack:</b> each call goes on top and is removed when it finishes (last in, first out).",
@@ -320,8 +321,9 @@ first();
           title: "JavaScript Engine (V8)",
           summary: "Parser, interpreter and compiler.",
           definition:
-            "The engine is the program that runs JavaScript. It uses both an interpreter and a compiler, which is called <b>JIT (Just-In-Time) compilation</b>.",
+            "A JavaScript engine is responsible for executing JavaScript code.",
           points: [
+            "V8 uses both an interpreter and a compiler. This is called <b>JIT (Just-In-Time) compilation</b>.",
             "<b>Interpreter:</b> starts running quickly.",
             "<b>Compiler:</b> turns code that runs often into fast machine code.",
             "If the types change later, V8 drops the optimized code and goes back to bytecode (<b>deoptimization</b>).",
@@ -350,8 +352,9 @@ console.log(add('a', 'b')); // ab
           title: "Data Types",
           summary: "7 primitives and objects.",
           definition:
-            "JavaScript has 8 types: 7 <b>primitive</b> types and <b>object</b>. Arrays, functions and dates are objects.",
+            "Data types define what kind of value a variable can store. JavaScript has 8 main data types: 7 primitive types and object.",
           points: [
+            "Arrays, functions and dates are objects.",
             "<b>Primitives:</b> string, number, boolean, undefined, null, bigint, symbol. They are copied by value and cannot be changed.",
             "<b>Objects</b> are shared by reference: two variables can point to the same object.",
             "<b>undefined:</b> no value given yet. <b>null:</b> empty on purpose.",
@@ -377,8 +380,9 @@ console.log(x.city); // Mumbai`,
           title: "Operators, Comma and ??",
           summary: "Including nullish coalescing.",
           definition:
-            "Operators work on values: arithmetic, comparison, logical, assignment and ternary. Interviewers often ask about the comma operator and <code>??</code>.",
+            "Operators perform operations on variables and values.",
           points: [
+            "<b>Common kinds:</b> arithmetic, comparison, logical, assignment and ternary.",
             "<b>??</b> uses the right side only when the left is <code>null</code> or <code>undefined</code>.",
             "<b>||</b> uses the right side for any falsy value, including <code>0</code>, <code>''</code> and <code>false</code>.",
             "<b>&amp;&amp;</b> returns the first falsy value, or the last value.",
@@ -398,7 +402,7 @@ console.log(age >= 18 ? 'Adult' : 'Minor'); // Adult`,
           title: "Array Methods",
           summary: "Add, remove, copy and search.",
           definition:
-            "Built-in methods to work with arrays. The important point is which ones change the original array.",
+            "Array methods help us add, remove, search, modify, and iterate over array elements.",
           points: [
             "<b>Change the original:</b> <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>.",
             "<b>Do not change it:</b> <code>slice</code>, <code>concat</code>, <code>join</code>, <code>includes</code>, <code>indexOf</code>, <code>map</code>, <code>filter</code>.",
@@ -425,8 +429,9 @@ console.log([10, 9, 1].sort((a, b) => a - b)); // [1, 9, 10]`,
           title: "map, filter and reduce",
           summary: "Transform, select and combine.",
           definition:
-            "Three array methods that take a function and do not change the original array.",
+            "These are higher-order array methods. <b>map</b> transforms each element, <b>filter</b> keeps the elements that satisfy a condition, and <b>reduce</b> reduces an array into a single value.",
           points: [
+            "None of them changes the original array.",
             "<b>map:</b> changes every item; returns a new array of the same length.",
             "<b>filter:</b> keeps the items that pass a condition.",
             "<b>reduce:</b> combines all items into one result: a total, an object and so on.",
@@ -446,8 +451,9 @@ console.log(cart.reduce((sum, i) => sum + i.price, 0)); // 1110`,
           title: "find and findIndex",
           summary: "First match, or its position.",
           definition:
-            "Both stop at the first item that passes the condition. <code>find</code> returns the item, <code>findIndex</code> returns its index.",
+            "Both methods search an array based on a condition. <code>find()</code> returns the first matching element; <code>findIndex()</code> returns its index.",
           points: [
+            "Both stop at the first match.",
             "<b>No match:</b> <code>find</code> gives <code>undefined</code>, <code>findIndex</code> gives <code>-1</code>.",
             "<code>filter</code> returns all matches; <code>find</code> returns only the first.",
             "<code>indexOf</code> looks for a value; <code>findIndex</code> uses a condition, so it suits objects.",
@@ -466,8 +472,9 @@ console.log(users.findIndex((u) => u.id === 9)); // -1`,
           title: "String Methods",
           summary: "Search, cut, replace and split.",
           definition:
-            "Built-in methods to work with text. Strings cannot be changed, so each method returns a new value.",
+            "String methods help manipulate and work with text.",
           points: [
+            "Strings are <b>immutable</b>: each method returns a new value and the original stays the same.",
             "<b>Search:</b> <code>includes</code>, <code>indexOf</code>, <code>startsWith</code>, <code>endsWith</code>.",
             "<b>Cut and change:</b> <code>slice</code>, <code>trim</code>, <code>toUpperCase</code>, <code>padStart</code>.",
             "<code>replace</code> with text changes only the first match; <code>replaceAll</code> changes all.",
@@ -496,8 +503,9 @@ console.log('7'.padStart(2, '0'));         // 07`,
           title: "Functions",
           summary: "Declaration vs expression.",
           definition:
-            "A reusable block of code that takes parameters and returns a value. Without a <code>return</code>, the result is <code>undefined</code>.",
+            "A function is a reusable block of code designed to perform a particular task.",
           points: [
+            "Without a <code>return</code>, the result is <code>undefined</code>.",
             "<b>Declaration:</b> fully hoisted, so it can be called before its line.",
             "<b>Expression:</b> stored in a variable, so it cannot be called before that line.",
             "Other kinds: arrow, anonymous (no name) and IIFE.",
@@ -520,8 +528,9 @@ console.log(noReturn()); // undefined`,
           title: "Lexical Scope",
           summary: "Scope depends on where code is written.",
           definition:
-            "A function can use variables from the place where it was <b>written</b>, not from where it is called.",
+            "Lexical scope means a function can access variables from the scope where it was defined.",
           points: [
+            "It depends on where the function is written, not where it is called.",
             "Inner functions can read outer variables; outer code cannot read inner ones.",
             "<b>Scope chain:</b> JavaScript looks in the current scope, then the outer one, up to global.",
             "Scopes: global, module, function and block (<code>{ }</code> with <code>let</code> or <code>const</code>).",
@@ -543,7 +552,7 @@ run();`,
           title: "Closure",
           summary: "A function that remembers its outer variables.",
           definition:
-            "A closure is a function together with the outer variables it uses. It keeps them even after the outer function has finished.",
+            "A closure is created when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing.",
           points: [
             "<b>Used for:</b> private data, debounce, memoize, currying and event handlers.",
             "It remembers the <b>variable</b>, not a copy of its value.",
@@ -565,7 +574,7 @@ console.log(account.balance);      // undefined`,
           title: "this Keyword",
           summary: "Decided by how a function is called.",
           definition:
-            "<code>this</code> is the object a function is working with. In a normal function it depends on <b>how the function is called</b>.",
+            "<code>this</code> refers to the object a function is working with. Its value depends on how the function is called.",
           points: [
             "<code>obj.method()</code>: <code>this</code> is <code>obj</code>, the object before the dot.",
             "<code>fn()</code>: <code>undefined</code> in strict mode and modules, otherwise the global object.",
@@ -589,7 +598,8 @@ console.log(fixed());      // Yogesh`,
         {
           title: "call, apply and bind",
           summary: "Set this yourself.",
-          definition: "Three function methods that let you choose the value of <code>this</code>.",
+          definition:
+            "These methods allow us to control the <code>this</code> value when calling a function.",
           points: [
             "<b>call:</b> runs now, arguments one by one.",
             "<b>apply:</b> runs now, arguments in an array.",
@@ -611,7 +621,7 @@ console.log(later('India'));                       // Yogesh, Pune, India`,
           title: "Callback",
           summary: "A function passed to another function.",
           definition:
-            "A function given as an argument, to be called by the other function now or later.",
+            "A callback is a function passed as an argument to another function and called later.",
           points: [
             "<b>Synchronous:</b> <code>map</code>, <code>filter</code>, <code>forEach</code>.",
             "<b>Asynchronous:</b> <code>setTimeout</code>, event listeners.",
@@ -630,8 +640,9 @@ placeOrder('Book', (message) => {
           title: "Higher-Order Functions and IIFE",
           summary: "Functions as values, and run-at-once functions.",
           definition:
-            "A <b>higher-order function</b> takes a function, returns a function, or both. An <b>IIFE</b> (Immediately Invoked Function Expression) runs as soon as it is defined.",
+            "A <b>higher-order function</b> is a function that accepts another function as an argument or returns another function. An <b>IIFE</b> is a function that executes immediately after it is defined.",
           points: [
+            "IIFE = Immediately Invoked Function Expression.",
             "<b>HOF examples:</b> <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>debounce</code>.",
             "<b>IIFE use:</b> keep variables out of the global scope. Common before ES modules.",
             "An async IIFE lets you use <code>await</code> where top-level <code>await</code> is not available.",
@@ -652,8 +663,9 @@ console.log(total); // 118`,
           title: "Infinite Currying",
           summary: "sum(1)(2)(3)...()",
           definition:
-            "Each call returns another function, so you can keep adding values. An empty call <code>()</code> ends it and returns the result.",
+            "Currying converts a function with multiple arguments into a sequence of functions, each accepting one argument. <b>Infinite currying</b> allows repeated function calls until a stopping condition is reached.",
           points: [
+            "Here the stopping condition is an empty call <code>()</code>, which returns the result.",
             "The running total is kept in a <b>closure</b>.",
             "Check <code>args.length</code>, not the value, so passing <code>0</code> or <code>undefined</code> does not end it by mistake.",
             "For normal currying, see Coding → JavaScript → \"Currying: sum(1)(2)(3)\".",
@@ -669,8 +681,9 @@ console.log(sum(5)(0)(10)(1)()); // 16`,
           title: "Generator Functions",
           summary: "Pause and resume with yield.",
           definition:
-            "A <code>function*</code> that can pause at <code>yield</code> and continue later. Calling it returns a generator object; the code starts on the first <code>next()</code>.",
+            "A generator function can pause and resume execution using the <code>yield</code> keyword.",
           points: [
+            "Written as <code>function*</code>. Calling it returns a generator object; the code starts on the first <code>next()</code>.",
             "<code>next()</code> returns <code>{ value, done }</code>.",
             "Works with <code>for...of</code> and spread.",
             "<b>Used for:</b> ids, long lists made one value at a time, and custom iterators.",
@@ -696,8 +709,10 @@ console.log([...steps()]); // ['a', 'b']`,
         {
           title: "Objects in Detail",
           summary: "Create, change, copy and lock.",
-          definition: "A collection of key-value pairs. Keys are strings or symbols; values can be anything.",
+          definition:
+            "An object is a collection of key-value pairs used to store related data and functionality.",
           points: [
+            "Keys are strings or symbols; values can be anything.",
             "<b>Read:</b> <code>user.name</code>, or <code>user[key]</code> when the key is in a variable.",
             "<b>List:</b> <code>Object.keys</code>, <code>Object.values</code>, <code>Object.entries</code>.",
             "<b>Object.freeze:</b> no adding, deleting or changing. <b>Object.seal:</b> no adding or deleting, but values can change.",
@@ -720,8 +735,9 @@ console.log(Object.isFrozen(config)); // true`,
           title: "Prototype and Prototype Chain",
           summary: "How objects share methods.",
           definition:
-            "Most objects have a hidden link to another object, the <b>prototype</b>. If a property is not found on the object, JavaScript looks in the prototype, then its prototype, until <code>null</code>.",
+            "Prototyping allows JavaScript objects to inherit properties and methods from other objects.",
           points: [
+            "<b>Prototype chain:</b> if a property is not on the object, JavaScript looks in its prototype, then the next one, until <code>null</code>.",
             "Methods on the prototype are shared, not copied into every object.",
             "<code>class</code> and <code>extends</code> use prototypes underneath.",
             "<code>Fn.prototype</code> becomes the prototype of objects made with <code>new Fn()</code>.",
@@ -744,8 +760,9 @@ console.log(new User().greet === User.prototype.greet); // true`,
           title: "WeakMap and WeakSet",
           summary: "Do not keep objects in memory.",
           definition:
-            "Like <code>Map</code> and <code>Set</code>, but they hold their keys <b>weakly</b>: if nothing else uses the object, it can be removed from memory.",
+            "<b>WeakSet</b> stores weakly held object references only. <b>WeakMap</b> stores weakly held object keys.",
           points: [
+            "<b>Weakly held:</b> if nothing else uses the object, it can be removed from memory.",
             "<b>WeakMap</b> keys and <b>WeakSet</b> values must be objects (newer engines also allow some symbols), not strings or numbers.",
             "No loop and no <code>size</code>, because items can disappear at any time.",
             "<b>WeakMap use:</b> cache or private data for an object or DOM element.",
@@ -774,8 +791,9 @@ user = null; // the object can now be cleaned from memory`,
           title: "Event Loop",
           summary: "How one thread handles async work.",
           definition:
-            "JavaScript runs one thing at a time. Timers and network calls are handled outside the main thread, and the <b>event loop</b> runs their callbacks when the call stack is empty.",
+            "The Event Loop manages asynchronous operations and coordinates the Call Stack with task queues so JavaScript can handle non-blocking operations.",
           points: [
+            "Timers and network calls are handled outside the main thread; their callbacks wait in a queue until the call stack is empty.",
             "<b>Order:</b> normal code, then all microtasks, then one task, then microtasks again.",
             "<b>Microtasks:</b> promise callbacks, code after <code>await</code>, <code>queueMicrotask</code>.",
             "<b>Tasks (macrotasks):</b> <code>setTimeout</code>, <code>setInterval</code>, clicks.",
@@ -805,7 +823,7 @@ console.log('End');                                     // End
           title: "Event Bubbling and Capturing",
           summary: "Plus stopPropagation and preventDefault.",
           definition:
-            "<b>Event propagation</b> is how an event travels through the page: down to the clicked element, then back up through its parents.",
+            "<b>Event propagation</b> describes how an event travels through DOM elements.",
           points: [
             "<b>1. Capturing:</b> from the top of the page down to the target.",
             "<b>2. Target:</b> the element that was clicked.",
