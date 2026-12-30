@@ -335,59 +335,73 @@ Car.wheels;                   // 4 (on the class)`,
         },
         {
           title: "Encapsulation",
-          summary: "Hide internal data; expose safe methods.",
+          summary: "Hide data; allow access through methods.",
           definition:
-            "Encapsulation bundles data with the methods that use it and <b>restricts direct access</b> to that data, so it can only change in controlled ways.",
+            "Encapsulation means keeping data <b>private</b> inside a class and allowing access to it <b>only through methods</b>, such as getters and setters.",
           points: [
-            "Make fields <code>private</code> (or <code>#private</code> for runtime privacy).",
-            "Expose behaviour through public methods or <code>get</code> / <code>set</code> accessors.",
-            "Validation lives in one place, so the object can't get into an invalid state.",
+            "<b>How:</b> make the field <code>private</code>, then add <code>get</code> / <code>set</code> or normal public methods.",
+            "<b>Advantage: data hiding.</b> Data changes only in controlled ways, so the code is safer and easier to maintain.",
+            "Put validation in the setter, so a wrong value is never saved.",
+            "<b>get / set keywords are optional.</b> With them: <code>emp.experience = 8</code>. With normal methods: <code>emp.setExperience(8)</code>. Both are encapsulation.",
+            "Only <code>get</code> and no <code>set</code> makes the property read-only from outside.",
+            "TypeScript <code>private</code> is checked only at compile time. <code>#field</code> is private at runtime too.",
             "Angular example: a service keeps a <code>private</code> <code>BehaviorSubject</code> and exposes only <code>asObservable()</code>.",
           ],
-          example: `class BankAccount {
-  private balance = 0;
+          example: `class Employee {
+  private _experience = 0;              // hidden from outside
 
-  deposit(amount: number) {
-    if (amount <= 0) throw new Error('Invalid amount');
-    this.balance += amount;
+  get experience(): number {            // read
+    return this._experience;
   }
 
-  get currentBalance(): number {   // read-only access
-    return this.balance;
+  set experience(years: number) {       // change, with validation
+    if (years < 0) throw new Error('Invalid experience');
+    this._experience = years;
   }
 }
 
-const acc = new BankAccount();
-acc.deposit(500);
-acc.currentBalance;   // 500
-acc.balance = 1e6;    // ❌ private: can't bypass the rules`,
+const emp = new Employee();
+emp.experience = 8;             // calls set
+console.log(emp.experience);    // 8 (calls get)
+emp.experience = -1;            // ❌ throws: Invalid experience
+emp._experience;                // ❌ compile error: private`,
         },
         {
           title: "Abstraction",
           summary: "Show what it does, hide how.",
           definition:
-            "Abstraction exposes only the essential operations and hides the implementation details. The caller knows <i>what</i> it can do, not <i>how</i>.",
+            "Abstraction means hiding complex implementation details and showing only the essential features. The caller knows <b>what</b> it can do, not <b>how</b> it works.",
           points: [
-            "<b>interface</b>: pure contract, no code.",
-            "<b>abstract class</b>: contract plus shared code; cannot be instantiated.",
-            "Code depends on the abstraction, so implementations can be swapped (e.g. mock in tests).",
-            "Encapsulation hides <b>data</b>; abstraction hides <b>complexity</b>.",
+            "<b>Two ways to achieve it:</b> interfaces and abstract classes.",
+            "<b>Interface = full abstraction:</b> only declarations, no code.",
+            "<b>Abstract class = partial abstraction:</b> can also have working methods.",
+            "<b>Abstraction vs abstract class:</b> abstraction is the concept; an abstract class is one way to implement it.",
+            "<b>Abstraction vs encapsulation:</b> abstraction hides <b>complexity</b>; encapsulation hides <b>data</b>.",
+            "<b>Benefit:</b> code depends on the contract, so the implementation can be swapped, for example with a mock in tests.",
           ],
-          example: `interface PaymentGateway {
-  pay(amount: number): Promise<boolean>;   // what, not how
+          example: `// 1. Using an interface
+interface Payment {
+  pay(amount: number): void;                 // what, not how
 }
 
-class RazorpayGateway implements PaymentGateway {
-  async pay(amount: number) {
-    // API keys, HTTP calls, retries: hidden here
-    return true;
-  }
+class UpiPayment implements Payment {
+  pay(amount: number) { console.log('UPI: ' + amount); }
 }
 
-class CheckoutService {
-  constructor(private gateway: PaymentGateway) {}  // depends on the contract
-  checkout(total: number) { return this.gateway.pay(total); }
-}`,
+// The caller only knows the contract
+function checkout(payment: Payment) { payment.pay(500); }
+checkout(new UpiPayment());                  // UPI: 500
+
+// 2. Using an abstract class
+abstract class Report {
+  abstract getData(): string;                // child class decides
+  print() { console.log(this.getData()); }   // shared code
+}
+
+class SalesReport extends Report {
+  getData() { return 'Sales data'; }
+}
+new SalesReport().print();                   // Sales data`,
         },
         {
           title: "Inheritance",
@@ -451,33 +465,136 @@ function format(value: number | Date): string {
   return value instanceof Date ? value.toDateString() : value.toFixed(2);
 }`,
         },
+        // Abstract Class and Interface: definitions and examples based on
+        // "TypeScript Interview Handbook" by Happy Rawat (pages 65, 108-112).
+        {
+          title: "Abstract Class",
+          summary: "A base class you cannot create directly.",
+          definition:
+            "An abstract class is a class that <b>cannot be instantiated directly</b>. It serves as a <b>blueprint</b> or base class for other derived classes.",
+          points: [
+            "Created using the <code>abstract</code> keyword.",
+            "<b>Abstract method:</b> only the definition, no body.",
+            "<b>Concrete method:</b> has a body, so child classes can reuse it.",
+            "Usually has at least one abstract method, but TypeScript does not require it.",
+            "Child classes use <code>extends</code> and must implement all abstract methods, unless the child is abstract too.",
+            "<b>Why use it:</b> code reuse, and the same structure in every child class.",
+          ],
+          example: `abstract class University {
+  courses(): void {              // concrete method: shared code
+    console.log('P, C, M');
+  }
+  abstract sports(): void;       // abstract method: no body
+}
+
+class College extends University {
+  sports(): void {               // must implement
+    console.log('football');
+  }
+}
+
+const college = new College();
+college.courses();               // P, C, M (from University)
+college.sports();                // football
+
+new University();                // ❌ cannot create an abstract class`,
+        },
+        {
+          title: "Interface",
+          summary: "A contract: what a class or object must have.",
+          definition:
+            "An interface is a way to define the <b>structure (shape)</b> of an object or class, telling what properties and methods it should have.",
+          points: [
+            "It cannot be instantiated directly.",
+            "Contains only declarations of properties and methods, no implementation.",
+            "Classes use the <code>implements</code> keyword to follow an interface.",
+            "A class must implement all members of the interface, except optional ones (<code>name?</code>).",
+            "A class can implement many interfaces.",
+            "<b>Why use it:</b> a clear contract and a common structure across many classes.",
+          ],
+          example: `// 1. Shape of an object
+interface Person {
+  name: string;
+  age: number;
+}
+const user: Person = { name: 'Raj', age: 25 };
+
+// 2. Contract for a class
+interface University {
+  courses(): void;               // only declarations
+  sports(): void;
+}
+
+class College implements University {
+  courses(): void { console.log('P, C, M'); }
+  sports(): void { console.log('football'); }
+}
+
+const college = new College();
+college.courses();               // P, C, M
+college.sports();                // football
+
+new University();                // ❌ an interface is only a type`,
+        },
         {
           title: "Interface vs Abstract class",
-          summary: "When to use which.",
-          definition: "Both define a contract. Choose based on whether you need shared code and runtime presence.",
+          summary: "Contract only, or contract plus shared code.",
+          definition:
+            "An <b>interface</b> contains only declarations: what a class must have. An <b>abstract class</b> can contain both declarations (abstract methods) and working code (concrete methods).",
           points: [
-            "<b>Interface</b>: shape only, no code; a class can implement <b>many</b>; removed at compile time.",
-            "<b>Abstract class</b>: can have code, constructor, fields and access modifiers; a class extends only <b>one</b>; exists at runtime.",
-            "Use interface for models and contracts (<code>User</code>, <code>OnInit</code>).",
-            "Use abstract class when subclasses share real logic (base repository, base component).",
-            "Angular DI can't inject an interface as a token (it's erased); use an abstract class or <code>InjectionToken</code>.",
+            "<b>Use an interface</b> for data models and contracts, such as <code>User</code> or <code>OnInit</code>.",
+            "<b>Use an abstract class</b> when child classes share real code, such as a base component or base service.",
+            "Neither can be created with <code>new</code>.",
+            "A class can do both: <code>class A extends Base implements X, Y</code>.",
+            "<b>Default methods:</b> TypeScript interfaces cannot have them (Java can). For shared code, use an abstract class.",
+            "Angular DI cannot use an interface as a token, because it is removed at compile time. Use an abstract class or <code>InjectionToken</code>.",
           ],
-          example: `interface Loggable { log(): void; }
-interface Serializable { toJSON(): string; }
-
-class Order implements Loggable, Serializable {   // many interfaces
-  log() { console.log('order'); }
-  toJSON() { return '{}'; }
+          diagram: `
+<div class="dg" style="overflow-x:auto">
+  <table class="dg-table">
+    <tr><th>Point</th><th>Interface</th><th>Abstract class</th></tr>
+    <tr><td>Methods</td><td>Declarations only, no body</td><td>Abstract and concrete methods</td></tr>
+    <tr><td>Keyword</td><td><code>interface</code></td><td><code>abstract class</code></td></tr>
+    <tr><td>Used with</td><td><code>implements</code></td><td><code>extends</code></td></tr>
+    <tr><td>How many</td><td>A class can implement many</td><td>A class can extend only one</td></tr>
+    <tr><td>Abstract methods</td><td>All methods, no keyword needed</td><td>Need the <code>abstract</code> keyword</td></tr>
+    <tr><td>Constructor</td><td>No</td><td>Yes</td></tr>
+    <tr><td>private / protected</td><td>No</td><td>Yes</td></tr>
+    <tr><td>In the final JavaScript</td><td>Removed</td><td>Stays as a class</td></tr>
+  </table>
+</div>`,
+          compile: {
+            title: "Same example, both ways",
+            from: "Interface",
+            to: "Abstract class",
+            input: `interface University {
+  courses(): void;   // declaration
+  sports(): void;    // declaration
 }
 
-abstract class BaseRepo<T> {
-  protected items: T[] = [];
-  getAll() { return this.items; }                 // shared code
-  abstract validate(item: T): boolean;
-}
-class UserRepo extends BaseRepo<User> {           // only one parent
-  validate(u: User) { return !!u.name; }
+class College implements University {
+  // must implement all methods
+  courses(): void {
+    console.log('P, C, M');
+  }
+  sports(): void {
+    console.log('football');
+  }
 }`,
+            output: `abstract class University {
+  courses(): void {  // concrete method
+    console.log('P, C, M');
+  }
+  abstract sports(): void;
+}
+
+class College extends University {
+  // must implement only sports()
+  sports(): void {
+    console.log('football');
+  }
+}`,
+          },
         },
         {
           title: "Composition vs Inheritance",
