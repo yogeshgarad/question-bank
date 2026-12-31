@@ -554,21 +554,28 @@ run();`,
           definition:
             "A closure is created when an inner function remembers and accesses variables from its outer function even after the outer function has finished executing.",
           points: [
+            "<b>Step 1:</b> <code>counter()</code> runs once, creates <code>count = 0</code>, and returns the inner function.",
+            "<b>Step 2:</b> <code>increment</code> now holds that inner function.",
+            "<b>Step 3:</b> <code>counter()</code> has finished, but the inner function still remembers <code>count</code>.",
+            "<b>Step 4:</b> each <code>increment()</code> call adds 1 to the same <code>count</code>, so it doesn't go back to 0.",
             "<b>Used for:</b> private data, debounce, memoize, currying and event handlers.",
             "It remembers the <b>variable</b>, not a copy of its value.",
             "<b>Watch out:</b> a closure that is kept alive also keeps its variables in memory.",
           ],
-          example: `function createAccount(balance) {
-  return {
-    deposit(amount) { balance += amount; },
-    getBalance() { return balance; },
+          example: `function counter() {
+  let count = 0;
+
+  return function () {
+    count++;
+    console.log(count);
   };
 }
 
-const account = createAccount(100);
-account.deposit(50);
-console.log(account.getBalance()); // 150
-console.log(account.balance);      // undefined`,
+const increment = counter();
+
+increment(); // 1
+increment(); // 2
+increment(); // 3`,
         },
         {
           title: "this Keyword",
@@ -627,14 +634,36 @@ console.log(later('India'));                       // Yogesh, Pune, India`,
             "<b>Asynchronous:</b> <code>setTimeout</code>, event listeners.",
             "<b>Callback hell:</b> many nested callbacks are hard to read. Promises and async/await solve this.",
           ],
-          example: `function placeOrder(item, onDone) {
+          example: `// 1. Synchronous callback: runs immediately
+function placeOrder(item, onDone) {
   console.log('Order: ' + item); // Order: Book
   onDone('Thank you');
 }
 
 placeOrder('Book', (message) => {
   console.log(message); // Thank you
-});`,
+});
+
+// 2. Asynchronous callback: runs after 2 seconds
+function saveEmployee(name, callback) {
+  console.log('Saving employee...');
+
+  let dataSaved = true; // simulating database save
+
+  if (dataSaved) {
+    setTimeout(() => {
+      callback('Employee saved successfully: ' + name);
+    }, 2000);
+  }
+}
+
+function onSuccess(message) {
+  console.log(message);
+}
+
+saveEmployee('Yogesh', onSuccess);
+// Saving employee...
+// Employee saved successfully: Yogesh  (after 2 seconds)`,
         },
         {
           title: "Higher-Order Functions and IIFE",
